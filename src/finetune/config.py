@@ -209,6 +209,8 @@ def _validate(cfg: AppConfig) -> list[str]:
         errors.append(f"quantization.quant_type must be one of {QUANT_TYPES}")
     if quant.compute_dtype not in DTYPES:
         errors.append(f"quantization.compute_dtype must be one of {DTYPES}")
+    if quant.enabled is True and quant.load_in_4bit is False:
+        errors.append("quantization.load_in_4bit must be true when quantization.enabled is true")
 
     if not _is_bool(lora.enabled):
         errors.append("lora.enabled must be true or false")

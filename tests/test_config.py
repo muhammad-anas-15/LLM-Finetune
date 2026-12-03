@@ -178,6 +178,12 @@ def test_bad_quant_type_raises(tmp_path: Path, raw: dict) -> None:
     expect_error(write_config(tmp_path, raw), "quantization.quant_type")
 
 
+def test_quant_enabled_requires_4bit(tmp_path: Path, raw: dict) -> None:
+    raw = copy.deepcopy(raw)
+    raw["quantization"]["load_in_4bit"] = False
+    expect_error(write_config(tmp_path, raw), "quantization.load_in_4bit must be true")
+
+
 def test_int_field_rejects_bool(tmp_path: Path, raw: dict) -> None:
     raw = copy.deepcopy(raw)
     raw["train"]["batch_size"] = True
