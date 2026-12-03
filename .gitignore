@@ -8,5 +8,6 @@ venv/
 results/
 checkpoints/
 outputs/
+*.egg-info/
 *.safetensors
 *.bin
