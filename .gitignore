@@ -5,9 +5,17 @@ __pycache__/
 venv/
 .env
 .ipynb_checkpoints/
-results/
+*.egg-info/
+
+# Keep only the verified run's small reports and plots; never commit its heavy artifacts.
+results/**
+!results/llama32-1b-qlora-dolly1k/
+!results/llama32-1b-qlora-dolly1k/**
+results/llama32-1b-qlora-dolly1k/checkpoints/
+results/llama32-1b-qlora-dolly1k/adapter/
+
+# Heavy model/checkpoint files are never committed.
 checkpoints/
 outputs/
-*.egg-info/
 *.safetensors
 *.bin

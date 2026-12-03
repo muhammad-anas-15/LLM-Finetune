@@ -1,0 +1,81 @@
+{
+  "source": "databricks/databricks-dolly-15k",
+  "raw": {
+    "rows": 15011,
+    "columns": [
+      "instruction",
+      "context",
+      "response",
+      "category"
+    ]
+  },
+  "explore": {
+    "rows": 15011,
+    "dtypes": {
+      "instruction": "object",
+      "context": "object",
+      "response": "object",
+      "category": "object"
+    },
+    "categories": {
+      "open_qa": 3742,
+      "general_qa": 2191,
+      "classification": 2136,
+      "closed_qa": 1773,
+      "brainstorming": 1766,
+      "information_extraction": 1506,
+      "summarization": 1188,
+      "creative_writing": 709
+    },
+    "empty": {
+      "instruction": 0,
+      "context": 10544,
+      "response": 0
+    },
+    "exact_duplicates": 8,
+    "char_length": {
+      "instruction": {
+        "min": 4,
+        "max": 11698,
+        "mean": 71.84
+      },
+      "context": {
+        "min": 0,
+        "max": 23505,
+        "mean": 352.9
+      },
+      "response": {
+        "min": 1,
+        "max": 26018,
+        "mean": 358.1
+      }
+    },
+    "token_length": {
+      "min": 38,
+      "max": 5671,
+      "mean": 208.64,
+      "over_max_length": 963
+    }
+  },
+  "clean": {
+    "rows_before": 15011,
+    "rows_after": 15003,
+    "dropped_empty": 0,
+    "dropped_duplicates": 8
+  },
+  "format": {
+    "max_length": 512,
+    "token_length": {
+      "min": 38,
+      "max": 5671,
+      "mean": 208.64
+    },
+    "over_max_length": 962,
+    "rows_after": 14041
+  },
+  "split": {
+    "train": 800,
+    "val": 100,
+    "test": 100
+  }
+}
