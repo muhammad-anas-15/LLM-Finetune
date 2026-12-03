@@ -12,6 +12,7 @@ from datasets import Dataset, DatasetDict
 
 from finetune.config import load_config
 from finetune.data import format_and_filter
+from finetune.evaluate import evaluate_model
 from finetune.model import attach_lora, count_parameters, load_base_model, load_tokenizer
 from finetune.train import (
     build_sft_config,
@@ -119,6 +120,11 @@ def test_short_training_run_and_resume(tiny_tokenizer, tmp_path: Path) -> None:
     assert summary["train_seconds"] >= 0.0
     stats = count_parameters(model)
     assert summary["trainable"] == stats["trainable"]
+
+    evaluation = evaluate_model(model, tokenizer, datasets["val"], cfg)
+    assert evaluation["metrics"]["perplexity"] > 1.0
+    assert 0.0 <= evaluation["metrics"]["rouge_l"] <= 1.0
+    assert len(evaluation["predictions"]) == len(datasets["val"])
 
     checkpoint = last_checkpoint(cfg.train.output_dir)
     assert checkpoint is not None
