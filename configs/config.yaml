@@ -1,0 +1,54 @@
+# Defaults follow AGENTS.md section 6.
+run:
+  name: llama32-1b-qlora-dolly1k
+  results_dir: results
+
+model:
+  name: meta-llama/Llama-3.2-1B-Instruct
+  fallback_name: Qwen/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  trust_remote_code: false
+
+data:
+  dataset_name: databricks/databricks-dolly-15k
+  local_jsonl: null
+  num_samples: 1000
+  train_size: 800
+  val_size: 100
+  test_size: 100
+  max_length: 512
+  seed: 42
+
+# Switch quantization.enabled to false to train in full precision (LoRA only).
+quantization:
+  enabled: true
+  load_in_4bit: true
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: float16
+
+# Switch lora.enabled to false to fine-tune all weights instead of adapters.
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  bias: none
+
+train:
+  epochs: 1
+  batch_size: 4
+  grad_accum: 4
+  lr: 0.0002
+  seed: 42
+  gradient_checkpointing: true
+  fp16: false
+  bf16: false
+  logging_steps: 10
+  save_steps: 50
+  output_dir: checkpoints
+
+eval:
+  max_new_tokens: 256
+  batch_size: 1

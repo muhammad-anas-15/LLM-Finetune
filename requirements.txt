@@ -1,0 +1,15 @@
+# Unpinned on purpose: pin exact versions after the first successful Colab run.
+torch
+transformers
+datasets
+peft
+# bitsandbytes needs a CUDA GPU for 4-bit loading.
+bitsandbytes
+trl
+accelerate
+evaluate
+rouge_score
+pandas
+matplotlib
+PyYAML
+pytest
